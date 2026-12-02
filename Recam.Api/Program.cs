@@ -7,6 +7,8 @@ using Recam.Api.Middlewares;
 using Recam.DataAccess.Data;
 using Recam.Models.Entities;
 using MongoDB.Driver;
+using Recam.Repository.Interfaces;
+using Recam.Repository.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +49,7 @@ var mongoDatabaseName = builder.Configuration["MongoDb:DatabaseName"]
 
 var mongoClient = new MongoClient(mongoConnectionString);
 builder.Services.AddSingleton<IMongoDatabase>(mongoClient.GetDatabase(mongoDatabaseName));
-
+builder.Services.AddScoped<IUserActivityLogRepository, UserActivityLogRepository>();
 
 // Add services to the container.
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
