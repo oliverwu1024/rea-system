@@ -11,6 +11,8 @@ using Recam.Repository.Interfaces;
 using Recam.Repository.Repositories;
 using FluentValidation;
 using Recam.Service.Validators;
+using Recam.Service.Interfaces;
+using Recam.Service.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,6 +55,8 @@ var mongoClient = new MongoClient(mongoConnectionString);
 builder.Services.AddSingleton<IMongoDatabase>(mongoClient.GetDatabase(mongoDatabaseName));
 builder.Services.AddScoped<IUserActivityLogRepository, UserActivityLogRepository>();
 builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
+
+builder.Services.AddScoped<ITokenService, TokenService>();
 
 // Add services to the container.
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
