@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using Recam.Api.Middlewares;
 using Recam.DataAccess.Data;
 using Recam.Models.Entities;
+using MongoDB.Driver;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,7 +38,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
            ValidAudience = builder.Configuration["Jwt:Audience"],
            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))         
        };
+
     });
+var mongoConnectionString = builder.Configuration["MongoDb:ConnectionString"]
+    ?? throw new InvalidOperationException("MongoDb:ConnctionString is missing");
+var mongoDatabaseName = builder.Configuration["MongoDb:DatabaseName"]
+    ?? throw new InvalidOperationException("MongoDb:DatabaseName is missing");
+
+var mongoClient = new MongoClient(mongoConnectionString);
+builder.Services.AddSingleton<IMongoDatabase>(mongoClient.GetDatabase(mongoDatabaseName));
 
 
 // Add services to the container.
