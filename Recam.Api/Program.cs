@@ -70,6 +70,22 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+//seeding 
+var seedEmail = builder.Configuration["Seed:PhotographyCompany:Email"]
+    ?? throw new InvalidOperationException("Seed:PhotographyCompany:Email is missing");
+
+var seedPassword = builder.Configuration["Seed:PhotographyCompany:Password"]
+    ?? throw new InvalidOperationException("Seed:PhotographyCompany:Password is missing. Set it with dotnet user=secrets.");
+
+var seedCompanyName = builder.Configuration["Seed:PhotographyCompany:CompanyName"]
+    ?? throw new InvalidOperationException("Seed:PhotographyCompany:CompanyName is missing");
+
+using (var scope = app.Services.CreateScope())
+{
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+    await DbSeeder.SeedPhotographyCompanyAsync(userManager, seedEmail, seedPassword, seedCompanyName);
+}
+
 app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
