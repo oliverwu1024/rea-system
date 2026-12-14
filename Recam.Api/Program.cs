@@ -47,7 +47,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
     });
 var mongoConnectionString = builder.Configuration["MongoDb:ConnectionString"]
-    ?? throw new InvalidOperationException("MongoDb:ConnctionString is missing");
+    ?? throw new InvalidOperationException("MongoDb:ConnectionString is missing");
 var mongoDatabaseName = builder.Configuration["MongoDb:DatabaseName"]
     ?? throw new InvalidOperationException("MongoDb:DatabaseName is missing");
 
@@ -75,7 +75,7 @@ var seedEmail = builder.Configuration["Seed:PhotographyCompany:Email"]
     ?? throw new InvalidOperationException("Seed:PhotographyCompany:Email is missing");
 
 var seedPassword = builder.Configuration["Seed:PhotographyCompany:Password"]
-    ?? throw new InvalidOperationException("Seed:PhotographyCompany:Password is missing. Set it with dotnet user=secrets.");
+    ?? throw new InvalidOperationException("Seed:PhotographyCompany:Password is missing. Set it with dotnet user-secrets.");
 
 var seedCompanyName = builder.Configuration["Seed:PhotographyCompany:CompanyName"]
     ?? throw new InvalidOperationException("Seed:PhotographyCompany:CompanyName is missing");

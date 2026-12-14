@@ -29,7 +29,7 @@ public class AuthController : ControllerBase
     /// <response code="400">Email or password is missing, or the email format is invalid.
     /// </response>
     /// 
-    /// <response code="401">Email or password iss wrong.</response>
+    /// <response code="401">Email or password is wrong.</response>
     
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequestDto request)
