@@ -29,5 +29,15 @@ public class ApiResponse<T>
         };
     }
 
+    public static ApiResponse<T> Fail(string message, ICollection<string> errors)
+    {
+        return new ApiResponse<T>
+        {
+            Success = false,
+            Message = message,
+            Errors = errors
+        };
+    }
+
     
 }
